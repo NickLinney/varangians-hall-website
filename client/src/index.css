@@ -1,0 +1,257 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 4%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(195, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 25%, 7.8431%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 9.4118%);
+  --muted-foreground: hsl(210, 3.3898%, 46.2745%);
+  --accent: hsl(195, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(195, 30%, 20%);
+  --input: hsl(207.6923, 27.6596%, 18.4314%);
+  --ring: hsl(195, 100%, 50%);
+  --chart-1: hsl(195, 100%, 50%);
+  --chart-2: hsl(159.7826, 100%, 36.0784%);
+  --chart-3: hsl(42.0290, 92.8251%, 56.2745%);
+  --chart-4: hsl(147.1429, 78.5047%, 41.9608%);
+  --chart-5: hsl(341.4894, 75.2000%, 50.9804%);
+  --sidebar: hsl(0, 0%, 4%);
+  --sidebar-foreground: hsl(0, 0%, 100%);
+  --sidebar-primary: hsl(195, 100%, 50%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(195, 100%, 50%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(195, 30%, 20%);
+  --sidebar-ring: hsl(195, 100%, 50%);
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Cinzel', serif;
+  --font-mono: Menlo, monospace;
+  --font-norse: 'Cinzel', serif;
+  --font-norse-decorative: 'Cinzel Decorative', serif;
+  --radius: 1.3rem;
+  
+  /* Viking Theme Colors */
+  --viking-black: hsl(0, 0%, 0%);
+  --ice-blue: hsl(195, 53%, 79%);
+  --deep-blue: hsl(195, 100%, 50%);
+  --royal-blue: hsl(225, 73%, 57%);
+  --glow-blue: hsl(180, 100%, 50%);
+  --steel-blue: hsl(214, 41%, 78%);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 4%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --popover: hsl(0, 0%, 0%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --primary: hsl(195, 100%, 50%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 25%, 7.8431%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 9.4118%);
+  --muted-foreground: hsl(210, 3.3898%, 46.2745%);
+  --accent: hsl(195, 100%, 50%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(356.3033, 90.5579%, 54.3137%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(195, 30%, 20%);
+  --input: hsl(207.6923, 27.6596%, 18.4314%);
+  --ring: hsl(195, 100%, 50%);
+  --viking-black: hsl(0, 0%, 0%);
+  --ice-blue: hsl(195, 53%, 79%);
+  --deep-blue: hsl(195, 100%, 50%);
+  --royal-blue: hsl(225, 73%, 57%);
+  --glow-blue: hsl(180, 100%, 50%);
+  --steel-blue: hsl(214, 41%, 78%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background: linear-gradient(135deg, var(--viking-black) 0%, hsl(0, 0%, 4%) 50%, var(--viking-black) 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .viking-glow {
+    box-shadow: 0 0 20px hsla(195, 100%, 50%, 0.3), inset 0 0 20px hsla(195, 100%, 50%, 0.1);
+  }
+  
+  .viking-glow-intense {
+    box-shadow: 0 0 30px hsla(180, 100%, 50%, 0.5), inset 0 0 30px hsla(180, 100%, 50%, 0.2);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 10px hsla(195, 100%, 50%, 0.7);
+  }
+  
+  .nav-item {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+  
+  .nav-item:hover {
+    border-color: var(--deep-blue);
+    background: hsla(195, 100%, 50%, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  .hobby-card {
+    background: linear-gradient(145deg, hsla(0, 0%, 0%, 0.8), hsla(0, 0%, 4%, 0.9));
+    border: 1px solid hsla(195, 100%, 50%, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .hobby-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--glow-blue);
+    box-shadow: 0 20px 40px hsla(195, 100%, 50%, 0.2), 0 0 30px hsla(180, 100%, 50%, 0.3);
+  }
+  
+  .hero-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsla(195, 100%, 50%, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, hsla(180, 100%, 50%, 0.05) 0%, transparent 50%);
+  }
+  
+  .rune-decoration {
+    position: relative;
+  }
+  
+  .rune-decoration::before {
+    content: '᚛';
+    position: absolute;
+    left: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--deep-blue);
+    font-size: 1.5em;
+  }
+  
+  .rune-decoration::after {
+    content: '᚜';
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--deep-blue);
+    font-size: 1.5em;
+  }
+}
+
+@layer utilities {
+  .font-norse {
+    font-family: var(--font-norse);
+  }
+  
+  .font-norse-decorative {
+    font-family: var(--font-norse-decorative);
+  }
+  
+  .text-viking-black {
+    color: var(--viking-black);
+  }
+  
+  .text-ice-blue {
+    color: var(--ice-blue);
+  }
+  
+  .text-deep-blue {
+    color: var(--deep-blue);
+  }
+  
+  .text-royal-blue {
+    color: var(--royal-blue);
+  }
+  
+  .text-glow-blue {
+    color: var(--glow-blue);
+  }
+  
+  .text-steel-blue {
+    color: var(--steel-blue);
+  }
+  
+  .bg-viking-black {
+    background-color: var(--viking-black);
+  }
+  
+  .bg-ice-blue {
+    background-color: var(--ice-blue);
+  }
+  
+  .bg-deep-blue {
+    background-color: var(--deep-blue);
+  }
+  
+  .bg-royal-blue {
+    background-color: var(--royal-blue);
+  }
+  
+  .bg-glow-blue {
+    background-color: var(--glow-blue);
+  }
+  
+  .bg-steel-blue {
+    background-color: var(--steel-blue);
+  }
+  
+  .border-deep-blue {
+    border-color: var(--deep-blue);
+  }
+  
+  .border-ice-blue {
+    border-color: var(--ice-blue);
+  }
+  
+  .border-glow-blue {
+    border-color: var(--glow-blue);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px hsla(195, 100%, 50%, 0.3); 
+  }
+  50% { 
+    box-shadow: 0 0 40px hsla(180, 100%, 50%, 0.6); 
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
